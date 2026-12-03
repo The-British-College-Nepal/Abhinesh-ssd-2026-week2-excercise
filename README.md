@@ -3,66 +3,81 @@
 **The British College (Leeds Beckett University)**
 
 ```
-Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
+Progress: [██████████████████] Step 3 of 3 (In Progress)
 ```
 
 ---
 
-## 🎉 Step 1 Completed! Welcome to Step 2
+## 🎉 Step 2 Completed! Welcome to Step 3
 
-Great job! You have verified the `Counter` interface contract and successfully used Git branches.
+You have successfully implemented the `Counter` interface in `WordProcessor`. Now, we will add **state encapsulation, null safety, and examine polymorphism**.
 
 ---
 
-## 🌿 Step 2: Create Your Next Feature Branch
-
-As always, start by creating a dedicated branch for Step 2:
+## 🌿 Step 3: Create Your Final Feature Branch
 
 ```bash
-# 1. Ensure you have the latest updates on main
+# 1. Pull the latest main
 git checkout main
 git pull origin main
 
-# 2. Create and switch to the Step 2 feature branch
-git checkout -b feature/step2-wordprocessor
+# 2. Create the Step 3 branch
+git checkout -b feature/step3-fallback-text
 ```
 
 ---
 
-## 📝 Step 2 Task: Implement `WordProcessor.java`
+## 📝 Step 3 Task: Encapsulation & Fallback State
 
-Open [`src/main/java/counter/WordProcessor.java`](src/main/java/counter/WordProcessor.java) in your IDE.
+Open [`src/main/java/counter/WordProcessor.java`](src/main/java/counter/WordProcessor.java).
 
-Notice the class header:
-```java
-public class WordProcessor implements Counter
-```
-By using the **`implements`** keyword, `WordProcessor` promises to provide a concrete implementation for every method declared in `Counter`.
+In practical applications, methods often need sensible fallback defaults when callers pass `null`.
 
 ### Your Tasks:
 
-1. **Implement `countWords(String sentence)`:**
-   * Split the sentence on single spaces `" "`.
-   * Hint: `return sentence.split(" ").length;`
-   * Handle empty string: if `sentence.isEmpty()`, return `0`.
+1. **Add Encapsulated Attribute `text`:**
+   * Declare a private field:
+     ```java
+     private String text = "";
+     ```
+   * Enforce encapsulation: it **must** be `private`!
 
-2. **Implement `countLetters(String sentence)`:**
-   * Loop through each character of the sentence.
-   * Use `Character.isLetter(ch)` to count alphabetic letters only.
-   * Spaces, digits (`0-9`), and punctuation symbols (`!`, `?`, `.`, `@`) must **not** be counted.
+2. **Implement Getters and Setters:**
+   * `public String getText()` $\rightarrow$ returns `this.text`.
+   * `public void setText(String text)` $\rightarrow$ sets `this.text = text`.
 
-3. **Implement `getLength(String sentence)`:**
-   * Return the total character count: `return sentence.length();`
-   * Spaces and punctuation are included in total length.
+3. **Implement Null Fallback Behavior:**
+   * At the top of `countWords`, `countLetters`, and `getLength`, check if `sentence == null`.
+   * If `sentence == null`, reassign it to the fallback:
+     ```java
+     if (sentence == null) {
+         sentence = this.text;
+     }
+     ```
+   * If a non-null string is passed, the method evaluates that string normally.
+
+4. **Run `Driver.java` to test polymorphism:**
+   Open [`src/main/java/counter/Driver.java`](src/main/java/counter/Driver.java) and run it!
+   * Notice line 18:
+     ```java
+     Counter wp = new WordProcessor();
+     ```
+     This is **Polymorphism**: the variable is typed as `Counter`, but instantiated as `WordProcessor`.
+   * Notice line 29:
+     ```java
+     WordProcessor wp2 = new WordProcessor();
+     wp2.setText("The British College Kathmandu Nepal");
+     ```
+     Why can we not call `wp.setText()` on line 18? Because `setText()` is specific to `WordProcessor` and is not part of the `Counter` interface contract!
 
 ---
 
-## 🧪 Verify Step 2 Locally
+## 🧪 Verify Step 3 Locally
 
-Run both Step 1 and Step 2 tests:
+Run all unit tests across the entire suite:
 
 ```bash
-mvn test -Dtest=Step1CounterTest,Step2WordProcessorTest
+mvn test
 ```
 
 Expected output:
@@ -71,27 +86,29 @@ Expected output:
 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
 [INFO] Running counter.Step2WordProcessorTest
 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running counter.Step3FallbackTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 ```
 
 ---
 
-## 🚀 Commit, Merge & Advance to Step 3
+## 🚀 Commit, Merge & Finish the Lab!
 
 ```bash
-# 1. Commit your changes on feature/step2-wordprocessor
+# 1. Commit your changes on feature/step3-fallback-text
 git add src/main/java/counter/WordProcessor.java
-git commit -m "feat(wordprocessor): implement sentence analysis methods"
+git commit -m "feat(wordprocessor): add fallback state encapsulation and null handling"
 
 # 2. Push your feature branch
-git push -u origin feature/step2-wordprocessor
+git push -u origin feature/step3-fallback-text
 
 # 3. Merge into main
 git checkout main
-git merge feature/step2-wordprocessor
+git merge feature/step3-fallback-text
 
-# 4. Push main to advance the lab!
+# 4. Push main to claim your completion badge!
 git push origin main
 ```
 
-> 💡 **Next:** Run `git pull origin main` to unlock **Step 3: Encapsulation & Fallback State**!
+> 💡 **Next:** Run `git pull origin main` to see your final **Completion Badge**!
